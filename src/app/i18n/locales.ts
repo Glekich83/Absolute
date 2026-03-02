@@ -1,20 +1,19 @@
 const en = {
   header: {
-    catalog: "Catalog",
+    products: "Products",
+    clothing: "Clothing",
     contact: "Contact",
   },
   hero: {
     badge: "Premium Quality",
-    title: "Vapes & Devices",
+    title: "Vapes & More",
     titleAccent: "at the best prices",
-    subtitle: "Only originals. Wholesale prices starting from 3 pieces.",
-    pillDiscount: "-36% wholesale",
+    subtitle: "Only originals. Best prices in Europe.",
     pillPayment: "Crypto / Revolut / Transfer",
   },
   tabs: {
     all: "All Products",
     vapes: "Vapes",
-    devices: "Devices",
     pouches: "Pouches",
     liquid: "Liquid",
   },
@@ -38,7 +37,6 @@ const en = {
     pouches: "pouches",
     nicotine: "Nicotine",
     volume: "Volume",
-    wholesale: "Wholesale pricing",
     taglines: {
       "vozol-rave-40k": "Dual Mode · 270° Beat Display · S.i.L.C Tech",
       "vozol-rave-50k": "Pro · Color Screen · Dual Mesh Coil · 50K puffs",
@@ -51,6 +49,16 @@ const en = {
       "elfliq-30ml": "Nic Salts · By Elf Bar · 30ml",
     } as Record<string, string>,
   },
+  clothing: {
+    title: "Clothing",
+    subtitle: "Coming soon",
+  },
+  clothingHero: {
+    badge: "New Collection",
+    title: "Clothing",
+    titleAccent: "street style",
+    subtitle: "Coming soon",
+  },
   footer: {
     bestPrices: "Best prices in Europe",
     payment: "Crypto · Revolut · Transfer",
@@ -62,21 +70,20 @@ const en = {
 
 const ru: typeof en = {
   header: {
-    catalog: "Каталог",
+    products: "Товары",
+    clothing: "Одежда",
     contact: "Написать",
   },
   hero: {
     badge: "Премиум качество",
-    title: "Вейпы и устройства",
+    title: "Вейпы и не только",
     titleAccent: "по лучшим ценам",
-    subtitle: "Только оригиналы. Оптовые цены от 3 штук.",
-    pillDiscount: "-36% на опт",
+    subtitle: "Только оригиналы. Лучшие цены в Европе.",
     pillPayment: "Крипто / Revolut / Перевод",
   },
   tabs: {
     all: "Все товары",
     vapes: "Вейпы",
-    devices: "Устройства",
     pouches: "Снюсы",
     liquid: "Жидкости",
   },
@@ -100,7 +107,6 @@ const ru: typeof en = {
     pouches: "подушечек",
     nicotine: "Никотин",
     volume: "Объём",
-    wholesale: "Оптовые цены",
     taglines: {
       "vozol-rave-40k": "Dual Mode · 270° Beat дисплей · S.i.L.C Tech",
       "vozol-rave-50k": "Pro · Цветной экран · Dual Mesh · 50K затяжек",
@@ -113,6 +119,16 @@ const ru: typeof en = {
       "elfliq-30ml": "Никотиновые соли · By Elf Bar · 30ml",
     },
   },
+  clothing: {
+    title: "Одежда",
+    subtitle: "Скоро",
+  },
+  clothingHero: {
+    badge: "Новая коллекция",
+    title: "Одежда",
+    titleAccent: "уличный стиль",
+    subtitle: "Скоро",
+  },
   footer: {
     bestPrices: "Лучшие цены в Европе",
     payment: "Крипто · Revolut · Перевод",
@@ -124,21 +140,20 @@ const ru: typeof en = {
 
 const lv: typeof en = {
   header: {
-    catalog: "Katalogs",
+    products: "Produkti",
+    clothing: "Apģērbs",
     contact: "Sazināties",
   },
   hero: {
     badge: "Premium kvalitāte",
-    title: "Veipi un ierīces",
+    title: "Veipi un vairāk",
     titleAccent: "par labākajām cenām",
-    subtitle: "Tikai oriģināli. Vairumtirdzniecības cenas no 3 gabaliem.",
-    pillDiscount: "-36% vairumā",
+    subtitle: "Tikai oriģināli. Labākās cenas Eiropā.",
     pillPayment: "Kripto / Revolut / Pārskaitījums",
   },
   tabs: {
     all: "Visi produkti",
     vapes: "Veipi",
-    devices: "Ierīces",
     pouches: "Snūss",
     liquid: "Šķidrumi",
   },
@@ -162,7 +177,6 @@ const lv: typeof en = {
     pouches: "paciņas",
     nicotine: "Nikotīns",
     volume: "Tilpums",
-    wholesale: "Vairumtirdzniecības cenas",
     taglines: {
       "vozol-rave-40k": "Dual Mode · 270° Beat displejs · S.i.L.C Tech",
       "vozol-rave-50k": "Pro · Krāsu ekrāns · Dual Mesh · 50K vilcieni",
@@ -174,6 +188,16 @@ const lv: typeof en = {
       "zeus-25": "Nikopodi · Mad Flavour · 25mg",
       "elfliq-30ml": "Nikotīna sāļi · By Elf Bar · 30ml",
     },
+  },
+  clothing: {
+    title: "Apģērbs",
+    subtitle: "Drīzumā",
+  },
+  clothingHero: {
+    badge: "Jauna kolekcija",
+    title: "Apģērbs",
+    titleAccent: "ielu stils",
+    subtitle: "Drīzumā",
   },
   footer: {
     bestPrices: "Labākās cenas Eiropā",

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 import { locales, type Locale, type Translations } from "./locales";
 
 type LocaleContextType = {
@@ -15,14 +15,16 @@ const LocaleContext = createContext<LocaleContextType>({
   t: locales.en,
 });
 
-function getInitialLocale(): Locale {
-  if (typeof window === "undefined") return "en";
-  const saved = localStorage.getItem("locale") as Locale | null;
-  return saved && saved in locales ? saved : "en";
-}
-
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
+  const [locale, setLocaleState] = useState<Locale>("en");
+
+  useEffect(() => {
+    const saved = localStorage.getItem("locale") as Locale | null;
+    if (saved && saved in locales) {
+      setLocaleState(saved);
+      document.documentElement.lang = saved;
+    }
+  }, []);
 
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);

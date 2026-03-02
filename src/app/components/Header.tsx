@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLocale } from "../i18n/context";
 import type { Locale } from "../i18n/locales";
 import { IconTelegram } from "./Icons";
@@ -16,7 +17,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#16161a]/[0.03] backdrop-blur-xl">
-      <div className="max-w-5xl mx-auto px-3 sm:px-4 h-12 sm:h-14 flex items-center justify-between">
+      <div className="max-w-5xl mx-auto px-8 sm:px-4 h-12 sm:h-14 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2">
           <Image
             src="/logo.svg"
@@ -48,9 +49,12 @@ export default function Header() {
             ))}
           </div>
 
-          <a href="#products" className="hidden sm:block text-[13px] text-[#94949e] hover:text-white transition-colors font-medium">
-            {t.header.catalog}
-          </a>
+          <Link href="/" className="hidden sm:block text-[13px] text-[#94949e] hover:text-white transition-colors font-medium">
+            {t.header.products}
+          </Link>
+          <Link href="/clothing" className="hidden sm:block text-[13px] text-[#94949e] hover:text-white transition-colors font-medium">
+            {t.header.clothing}
+          </Link>
           <a
             href="https://t.me/AbsoluteShopOriginal"
             target="_blank"
