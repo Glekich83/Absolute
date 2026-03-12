@@ -1,34 +1,54 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #16161a;
-  --color-card: #1e1e24;
-  --color-card-hover: #25252d;
-  --color-text: #ececef;
-  --color-text-secondary: #94949e;
-  --color-text-muted: #5c5c66;
-  --color-border: #2a2a33;
+  --color-background: #0a0a0f;
+  --color-surface: #111118;
+  --color-card: #16162080;
+  --color-card-solid: #161620;
+  --color-card-hover: #1c1c2a;
+  --color-accent: #c8ff00;
+  --color-accent-dim: #c8ff0020;
+  --color-text: #e8e8ed;
+  --color-text-secondary: #8a8a96;
+  --color-text-muted: #55555f;
+  --color-border: #ffffff0a;
+  --color-border-hover: #ffffff14;
   --color-green: #10b981;
   --color-red: #f43f5e;
   --color-blue: #3b82f6;
   --color-orange: #f59e0b;
-  --font-sans: var(--font-plus-jakarta);
+  --font-display: var(--font-bebas-neue);
+  --font-sans: var(--font-outfit);
 }
 
 body {
-  background: transparent;
+  background: var(--color-background);
   color: var(--color-text);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2a2a33 transparent;
+  scrollbar-color: #ffffff10 transparent;
 }
 
+/* Grain overlay */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px;
+}
+
+/* Accordion */
 .accordion-content {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 300ms ease;
+  transition: grid-template-rows 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .accordion-content.open {
   grid-template-rows: 1fr;
@@ -37,21 +57,42 @@ body {
   overflow: hidden;
 }
 
-/* Modal animations */
+/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(40px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.animate-fadeIn {
-  animation: fadeIn 200ms ease-out;
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.animate-slideUp {
-  animation: slideUp 300ms cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
 }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-fadeIn { animation: fadeIn 600ms ease-out both; }
+.animate-slideUp { animation: slideUp 600ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slideDown { animation: slideDown 400ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-glow { animation: glow 3s ease-in-out infinite; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+.stagger-5 { animation-delay: 250ms; }
+.stagger-6 { animation-delay: 300ms; }
+.stagger-7 { animation-delay: 350ms; }
+.stagger-8 { animation-delay: 400ms; }
 
 /* Hide scrollbar on tabs */
 .scrollbar-none {
@@ -60,4 +101,33 @@ body {
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+/* Glow effect for cards */
+.card-glow {
+  position: relative;
+}
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent, #c8ff0015, transparent, #c8ff0008);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+/* Selection color */
+::selection {
+  background: #c8ff0030;
+  color: #fff;
 }

@@ -16,7 +16,7 @@ function VapeSpecs({ product }: { product: Product }) {
   const { t } = useLocale();
   return (
     <>
-      <SpecRow icon={<IconPuffs />} color="text-purple-400">{product.puffs} {t.product.puffs}</SpecRow>
+      <SpecRow icon={<IconPuffs />} color="text-[#c8ff00]">{product.puffs} {t.product.puffs}</SpecRow>
       <SpecRow icon={<IconBattery />} color="text-emerald-400">{product.battery}</SpecRow>
       <SpecRow icon={<IconDroplet />} color="text-sky-400">{product.liquid}</SpecRow>
       {product.resistance && (
@@ -30,7 +30,7 @@ function PouchSpecs({ product }: { product: Product }) {
   const { t } = useLocale();
   return (
     <>
-      <SpecRow icon={<IconStrength />} color="text-red-400">{t.product.strength}: {product.strength}</SpecRow>
+      <SpecRow icon={<IconStrength />} color="text-[#c8ff00]">{t.product.strength}: {product.strength}</SpecRow>
       <SpecRow icon={<IconWeight />} color="text-amber-400">{t.product.weight}: {product.weight}</SpecRow>
       <SpecRow icon={<IconPouch />} color="text-sky-400">{product.pouchCount} {t.product.pouches}</SpecRow>
     </>
@@ -41,7 +41,7 @@ function LiquidSpecs({ product }: { product: Product }) {
   const { t } = useLocale();
   return (
     <>
-      <SpecRow icon={<IconNicotine />} color="text-violet-400">{t.product.nicotine}: {product.nicotine}</SpecRow>
+      <SpecRow icon={<IconNicotine />} color="text-[#c8ff00]">{t.product.nicotine}: {product.nicotine}</SpecRow>
       <SpecRow icon={<IconVolume />} color="text-sky-400">{t.product.volume}: {product.volume}</SpecRow>
       <SpecRow icon={<IconRatio />} color="text-emerald-400">PG/VG: {product.pgvg}</SpecRow>
     </>
@@ -63,33 +63,43 @@ function FlavorsAccordion({ flavors }: { flavors: Product["flavors"] }) {
     <>
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between py-2.5 sm:py-3 text-[13px] sm:text-[15px] text-[#94949e] hover:text-white transition-colors border-t border-[#2a2a33]"
+        className="w-full flex items-center justify-between py-3 text-[13px] sm:text-[14px] text-[#8a8a96] hover:text-white transition-colors border-t border-white/[0.06]"
       >
-        <span className="flex items-center gap-1.5 sm:gap-2">
-          <span className="flex gap-0.5 sm:gap-1">
-            {flavors.slice(0, 4).map((f) => (
+        <span className="flex items-center gap-2">
+          <span className="flex gap-1">
+            {flavors.slice(0, 5).map((f) => (
               <span
                 key={f.name}
-                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${f.ok ? "bg-emerald-400" : "bg-rose-400/40"}`}
+                className={`w-1.5 h-1.5 rounded-full ${f.ok ? "bg-[#c8ff00]" : "bg-[#f43f5e]/30"}`}
               />
             ))}
           </span>
-          {t.product.flavors}
-          <span className="text-[#5c5c66]">{available} {t.product.of} {flavors.length}</span>
+          <span>{t.product.flavors}</span>
+          <span className="text-[#55555f] text-xs">{available}/{flavors.length}</span>
         </span>
         <IconChevron open={open} />
       </button>
 
       <div className={`accordion-content ${open ? "open" : ""}`}>
         <div>
-          <div className="pb-2 sm:pb-3 pt-1 space-y-0.5 sm:space-y-1">
+          <div className="pb-3 pt-1 space-y-0.5">
             {flavors.map((f) => (
               <div
                 key={f.name}
-                className={`flex items-center gap-2 sm:gap-2.5 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg sm:rounded-xl ${f.ok ? "bg-[#16161a]/60" : ""}`}
+                className={`flex items-center gap-2.5 py-1.5 px-3 rounded-lg transition-colors ${
+                  f.ok ? "hover:bg-white/[0.03]" : ""
+                }`}
               >
-                <span className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full shrink-0 ${f.ok ? "bg-emerald-400" : "bg-rose-400/40"}`} />
-                <span className={`text-[13px] sm:text-[15px] ${f.ok ? "text-[#d4d4d8]" : "text-[#5c5c66] line-through"}`}>
+                <span
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                    f.ok ? "bg-[#c8ff00]" : "bg-[#f43f5e]/30"
+                  }`}
+                />
+                <span
+                  className={`text-[13px] ${
+                    f.ok ? "text-[#c4c4cc]" : "text-[#55555f] line-through"
+                  }`}
+                >
                   {translateFlavor(f.name, locale)}
                 </span>
               </div>
@@ -107,27 +117,38 @@ export default function ProductCard({ product }: { product: Product }) {
   const Specs = specsMap[product.category];
 
   return (
-    <div className="bg-[#1e1e24]/90 backdrop-blur-sm rounded-xl sm:rounded-2xl overflow-hidden border border-[#2a2a33] hover:border-purple-500/30 transition-all duration-300 group">
-      <div className={`relative h-56 sm:h-56 bg-gradient-to-br ${product.gradient} bg-[#16161a] flex items-center justify-center overflow-hidden`}>
+    <div className="card-glow bg-white/[0.03] backdrop-blur-sm rounded-2xl overflow-hidden border border-white/[0.06] hover:border-white/[0.12] transition-all duration-400 group">
+      {/* Image */}
+      <div className={`relative h-52 sm:h-56 bg-gradient-to-br ${product.gradient} bg-[#111118] flex items-center justify-center overflow-hidden`}>
+        {/* Subtle overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/40 to-transparent z-[1]" />
         <Image
           src={product.image}
           alt={product.name}
           width={400}
           height={400}
-          className="object-contain h-full w-full p-3 sm:p-4 group-hover:scale-105 transition-transform duration-500"
+          className="object-contain h-full w-full p-4 relative z-[2] group-hover:scale-105 transition-transform duration-700 ease-out"
         />
+        {/* Badge */}
         {product.badge && (
-          <span className={`absolute top-2 left-2 sm:top-3 sm:left-3 text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2 sm:px-3 py-0.5 sm:py-1 rounded-lg sm:rounded-xl shadow-lg ${product.badgeColor}`}>
+          <span
+            className={`absolute top-3 left-3 z-[3] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] px-2.5 sm:px-3 py-1 rounded-lg ${product.badgeColor}`}
+          >
             {product.badge}
           </span>
         )}
       </div>
 
-      <div className="p-3 sm:p-5">
-        <h3 className="font-extrabold text-base sm:text-xl text-white leading-tight">{product.name}</h3>
-        <p className="text-[11px] sm:text-sm text-[#7b7b85] mt-0.5 sm:mt-1 mb-3 sm:mb-5 leading-relaxed line-clamp-2">{tagline}</p>
+      {/* Content */}
+      <div className="p-4 sm:p-5">
+        <h3 className="font-display text-[22px] sm:text-[26px] text-white tracking-wider leading-none mb-1">
+          {product.name.toUpperCase()}
+        </h3>
+        <p className="text-[12px] sm:text-[13px] text-[#55555f] mb-4 leading-relaxed line-clamp-2">
+          {tagline}
+        </p>
 
-        <div className="space-y-1.5 sm:space-y-2.5 mb-3 sm:mb-5">
+        <div className="space-y-2 mb-4">
           <Specs product={product} />
         </div>
 

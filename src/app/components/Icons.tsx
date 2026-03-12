@@ -91,7 +91,7 @@ export const IconRatio = () => (
 
 export const IconChevron = ({ open }: { open: boolean }) => (
   <svg
-    className={`w-5 h-5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+    className={`w-4 h-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -110,9 +110,9 @@ export const IconTelegram = ({ size = 18 }: { size?: number }) => (
 
 export function SpecRow({ icon, color, children }: { icon: ReactNode; color: string; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-2 sm:gap-3">
-      <span className={color}>{icon}</span>
-      <span className="text-[13px] sm:text-[15px] text-[#c4c4cc]">{children}</span>
+    <div className="flex items-center gap-2.5">
+      <span className={`${color} opacity-80`}>{icon}</span>
+      <span className="text-[13px] sm:text-[14px] text-[#b0b0ba]">{children}</span>
     </div>
   );
 }

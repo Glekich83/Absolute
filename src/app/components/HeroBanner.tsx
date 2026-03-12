@@ -8,28 +8,44 @@ type Props = {
 
 export default function HeroBanner({ badge, title, titleAccent, subtitle, pill }: Props) {
   return (
-    <div className="relative rounded-2xl overflow-hidden mb-6 sm:mb-8 bg-white/[0.03] border border-white/[0.06] backdrop-blur-sm">
-      <div className="px-4 py-8 sm:px-10 sm:py-14">
-        <div className="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-purple-400 bg-purple-500/10 border border-purple-500/20 rounded-full px-3 sm:px-4 py-1 sm:py-1.5 mb-3 sm:mb-4">
+    <div className="relative overflow-hidden mb-8 sm:mb-12 py-10 sm:py-16 lg:py-20">
+      {/* Decorative elements */}
+      <div className="absolute top-0 right-0 w-64 h-64 bg-[#c8ff00]/[0.03] rounded-full blur-[80px]" />
+      <div className="absolute bottom-0 left-1/4 w-48 h-48 bg-[#c8ff00]/[0.02] rounded-full blur-[60px]" />
+
+      <div className="relative">
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#c8ff00] bg-[#c8ff00]/[0.08] border border-[#c8ff00]/[0.15] rounded-full px-4 sm:px-5 py-1.5 sm:py-2 mb-5 sm:mb-6 animate-slideDown">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#c8ff00] animate-glow" />
           {badge}
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-white mb-2 sm:mb-3 leading-[1.1]">
-          {title}<br />
-          <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-amber-400 bg-clip-text text-transparent">
+
+        {/* Title */}
+        <h1 className="font-display text-[clamp(3rem,10vw,7rem)] leading-[0.9] tracking-wider text-white mb-4 sm:mb-5 animate-slideUp">
+          {title}
+          <br />
+          <span className="text-[#c8ff00]">
             {titleAccent}
           </span>
         </h1>
-        <p className="text-white/50 text-sm sm:text-lg mb-4 sm:mb-6 max-w-md leading-relaxed">
+
+        {/* Subtitle */}
+        <p className="text-[#8a8a96] text-sm sm:text-lg max-w-md leading-relaxed mb-6 sm:mb-8 animate-slideUp stagger-2">
           {subtitle}
         </p>
+
+        {/* Payment pill */}
         {pill && (
-          <div className="flex flex-wrap gap-2">
-            <span className="text-xs sm:text-sm font-bold bg-white/10 backdrop-blur-sm text-white/90 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/10">
+          <div className="flex flex-wrap gap-2 animate-slideUp stagger-3">
+            <span className="text-xs sm:text-sm font-medium bg-white/[0.04] backdrop-blur-sm text-[#8a8a96] px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-white/[0.06]">
               {pill}
             </span>
           </div>
         )}
       </div>
+
+      {/* Bottom line */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c8ff00]/20 to-transparent" />
     </div>
   );
 }
